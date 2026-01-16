@@ -1,0 +1,49 @@
+{
+  "name": "opensandbox-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server for OpenSandbox - provides sandbox management, command execution, and file operations",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "opensandbox-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "opensandbox",
+    "sandbox",
+    "ai",
+    "model-context-protocol",
+    "claude",
+    "cursor"
+  ],
+  "author": "wei.yan <yanwei@yanxxcloud.cn>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yanxxcloud/ali-opensendbox-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yanxxcloud/ali-opensendbox-mcp-server/issues"
+  },
+  "homepage": "https://github.com/yanxxcloud/ali-opensendbox-mcp-server#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
