@@ -19,7 +19,13 @@ export function registerSandboxTools(
     'sandbox_create',
     'Create a new sandbox instance with the specified Docker image',
     {
-      image: z.string().describe('Docker image name (e.g., ubuntu:latest, opensandbox/code-interpreter:latest)'),
+      image: z.object({
+        uri: z.string().describe('The URI of the container image'),
+        auth: z.object({
+          username: z.string().describe('The username for the container image'),
+          password: z.string().describe('The password for the container image'),
+        }).optional().describe('Authentication credentials for the container image'),
+      }).describe('Container image specification for the sandbox,'),
       timeout: z.number().optional().describe('Sandbox timeout in seconds (default: 600)'),
       env: z.record(z.string()).optional().describe('Environment variables as key-value pairs'),
       cpu: z.string().optional().describe('CPU resource limit (e.g., "1", "0.5")'),
@@ -50,8 +56,8 @@ export function registerSandboxTools(
                   message: `Sandbox created successfully`,
                   sandbox: {
                     id: sandbox.id,
-                    state: sandbox.status.state,
-                    image: sandbox.image.uri,
+                    state: sandbox.status?.state,
+                    image: sandbox.image?.uri,
                     created_at: sandbox.createdAt,
                     expires_at: sandbox.expiresAt,
                   },
@@ -136,7 +142,7 @@ export function registerSandboxTools(
     'List all sandbox instances, optionally filtered by state',
     {
       state: z
-        .enum(['pending', 'running', 'paused', 'stopped', 'error'])
+        .enum(['Pending', 'Running', 'Paused', 'Stopped', 'Error', 'Terminated'])
         .optional()
         .describe('Filter sandboxes by state'),
     },
@@ -156,8 +162,8 @@ export function registerSandboxTools(
                   count: sandboxes.length,
                   sandboxes: sandboxes.map((s) => ({
                     id: s.id,
-                    state: s.status.state,
-                    image: s.image.uri,
+                    state: s.status?.state,
+                    image: s.image?.uri,
                     created_at: s.createdAt,
                     expires_at: s.expiresAt,
                   })),
@@ -209,8 +215,8 @@ export function registerSandboxTools(
                   success: true,
                   sandbox: {
                     id: sandbox.id,
-                    state: sandbox.status.state,
-                    image: sandbox.image.uri,
+                    state: sandbox.status?.state,
+                    image: sandbox.image?.uri,
                     created_at: sandbox.createdAt,
                     expires_at: sandbox.expiresAt,
                     metadata: sandbox.metadata,

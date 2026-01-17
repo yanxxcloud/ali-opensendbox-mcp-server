@@ -18,8 +18,18 @@ export interface SandboxResource {
   memory?: string;
 }
 
+export interface SandboxImageAuth {
+  username: string;
+  password: string;
+}
+
+export interface SandboxImageSpec {
+  uri: string;
+  auth?: SandboxImageAuth;
+}
+
 export interface CreateSandboxRequest {
-  image: string;
+  image: SandboxImageSpec;
   timeout?: number; // seconds
   env?: Record<string, string>;
   resource?: SandboxResource;

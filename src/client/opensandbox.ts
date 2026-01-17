@@ -107,10 +107,11 @@ export class OpenSandboxClient {
   async createSandbox(params: CreateSandboxRequest): Promise<SandboxInfo> {
     const body: Record<string, unknown> = {
       image: {
-        uri: params.image,
+        uri: params.image.uri,
+        ...(params.image.auth && { auth: params.image.auth }),
       },
       timeout: params.timeout || 600, // Default 10 minutes
-      resourceLimits: params.resource || { cpu: '1', memory: '2Gi' },
+      resourceLimits: params.resource || { cpu: '0.5', memory: '500Mi' },
       entrypoint: params.entrypoint || ['sh', '-c', 'sleep infinity'],
     };
 
